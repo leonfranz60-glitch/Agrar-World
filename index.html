@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Agrar World</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f3;
+            color: #222;
+        }
+
+        /* NAVIGATION */
+        nav {
+            background: #1f4d2e;
+            padding: 15px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo {
+            color: white;
+            font-size: 22px;
+            font-weight: bold;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 20px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        nav a:hover {
+            color: #b7df9c;
+        }
+
+        /* TITELBEREICH */
+        header {
+            min-height: 450px;
+            background: linear-gradient(
+                rgba(20, 60, 35, 0.75),
+                rgba(20, 60, 35, 0.75)
+            );
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 40px 20px;
+        }
+
+        .hero-content {
+            color: white;
+        }
+
+        .hero-content h1 {
+            font-size: 55px;
+            margin-bottom: 15px;
+        }
+
+        .hero-content p {
+            font-size: 20px;
+            margin-bottom: 25px;
+        }
+
+        .button {
+            display: inline-block;
+            padding: 14px 25px;
+            background: #79a85a;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .button:hover {
+            transform: scale(1.05);
+            background: #5f8e43;
+        }
+
+        /* ALLGEMEIN */
+        section {
+            padding: 70px 8%;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 45px;
+        }
+
+        .section-title h2 {
+            font-size: 35px;
+            color: #1f4d2e;
+            margin-bottom: 10px;
+        }
+
+        .section-title p {
+            color: #666;
+        }
+
+        /* HÖFE */
+        .farm-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 25px;
+        }
+
+        .farm-card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            transition: 0.3s;
+        }
+
+        .farm-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .farm-image {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            display: block;
+            background: #d8e2d3;
+        }
+
+        .image-placeholder {
+            height: 180px;
+            background: #d8e2d3;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #557050;
+            font-weight: bold;
+        }
+
+        .farm-info {
+            padding: 20px;
+        }
+
+        .farm-info h3 {
+            color: #1f4d2e;
+            margin-bottom: 8px;
+        }
+
+        /* FAHRZEUGE */
+        .vehicle-section {
+            background: #1f4d2e;
+            color: white;
+            text-align: center;
+        }
+
+        .vehicle-section h2 {
+            font-size: 35px;
+            margin-bottom: 15px;
+        }
+
+        .vehicle-section p {
+            margin-bottom: 25px;
+            font-size: 18px;
+        }
+
+        .vehicle-section .button {
+            background: #ffffff;
+            color: #1f4d2e;
+        }
+
+        /* MODWÜNSCHE */
+        .mods {
+            text-align: center;
+        }
+
+        .mods-box {
+            max-width: 650px;
+            margin: auto;
+            background: white;
+            padding: 35px;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+        }
+
+        /* FOOTER */
+        footer {
+            background: #152d1d;
+            color: white;
+            text-align: center;
+            padding: 25px;
+        }
+
+        /* HANDY */
+        @media (max-width: 700px) {
+            nav {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            nav ul {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 12px;
+            }
+
+            .hero-content h1 {
+                font-size: 38px;
+            }
+
+            section {
+                padding: 50px 5%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVIGATION -->
+    <nav>
+        <div class="logo">🚜 Agrar World</div>
+
+        <ul>
+            <li><a href="#start">Start</a></li>
+            <li><a href="#hoefe">Höfe</a></li>
+            <li><a href="#fahrzeuge">Fahrzeuge</a></li>
+            <li><a href="#mods">Modwünsche</a></li>
+        </ul>
+    </nav>
+
+
+    <!-- STARTSEITE -->
+    <header id="start">
+        <div class="hero-content">
+            <h1>🌾 Agrar World</h1>
+
+            <p>
+                Willkommen bei unserem Landwirtschafts-Simulator 25
+                Roleplay-Projekt!
+            </p>
+
+            <a href="#hoefe" class="button">
+                Unsere Höfe ansehen
+            </a>
+        </div>
+    </header>
+
+
+    <!-- HÖFE -->
+    <section id="hoefe">
+
+        <div class="section-title">
+            <h2>🏡 Unsere Höfe & Betriebe</h2>
+
+            <p>
+                Hier findest du alle Betriebe von Agrar World.
+            </p>
+        </div>
+
+
+        <div class="farm-grid">
+
+            <!-- HOF 1 -->
+            <div class="farm-card">
+                <!-- Später ersetzen durch:
+                <img src="bilder/hof1.jpg" alt="Schweinehof Mutzbauer" class="farm-image">
+                -->
+                <div class="image-placeholder">Bild für Hof 1</div>
+
+                <div class="farm-info">
+                    <h3>🐷 Schweinehof Mutzbauer</h3>
+                    <p>Hof 1</p>
+                </div>
+            </div>
+
+
+            <!-- HOF 2 -->
+            <div class="farm-card">
+                <div class="image-placeholder">Bild für Hof 2</div>
+                <div class="farm-info">
+                    <h3>🐴 Pferdehof Gronau</h3>
+                    <p>Hof 2</p>
+                </div>
+            </div>
+
+
+            <!-- HOF 3 -->
+            <div class="farm-card">
+                <div class="image-placeholder">Bild für Hof 3</div>
+                <div class="farm-info">
+                    <h3>🌽 Biogas Illschwang</h3>
+                    <p>Hof 3</p>
+                </div>
+            </div>
+
+
+            <!-- HOF 4 -->
+            <div class="farm-card">
+                <div class="image-placeholder">Bild für Hof 4</div>
+                <div class="farm-info">
+                    <h3>⚡ Bioenergie Oberpfalz</h3>
+                    <p>Hof 4</p>
+                </div>
+            </div>
+
+
+            <!-- HOF 5 -->
+            <div class="farm-card">
+                <div class="image-placeholder">Bild für Hof 5</div>
+                <div class="farm-info">
+                    <h3>🐄 Kuhhof Meyer</h3>
+                    <p>Hof 5</p>
+                </div>
+            </div>
+
+
+            <!-- HOF 6 -->
+            <div class="farm-card">
+                <div class="image-placeholder">Bild für Hof 6</div>
+                <div class="farm-info">
+                    <h3>🐄 Kuhhof Graf</h3>
+                    <p>Hof 6</p>
+                </div>
+            </div>
+
+
+            <!-- HOF 7 -->
+            <div class="farm-card">
+                <div class="image-placeholder">Bild für Hof 7</div>
+                <div class="farm-info">
+                    <h3>🐄 Kuhhof Ibler</h3>
+                    <p>Hof 7</p>
+                </div>
+            </div>
+
+
+            <!-- HOF 8 -->
+            <div class="farm-card">
+                <div class="image-placeholder">Bild für Hof 8</div>
+                <div class="farm-info">
+                    <h3>🐄 Kuhhof Singer</h3>
+                    <p>Hof 8</p>
+                </div>
+            </div>
+
+
+            <!-- HOF 9 -->
+            <div class="farm-card">
+                <div class="image-placeholder">Bild für Hof 9</div>
+                <div class="farm-info">
+                    <h3>🐷 Schweinehof Schmidt</h3>
+                    <p>Hof 9</p>
+                </div>
+            </div>
+
+
+            <!-- HOF 10 -->
+            <div class="farm-card">
+                <div class="image-placeholder">Bild für Hof 10</div>
+                <div class="farm-info">
+                    <h3>⚡ Bioenergie Singer</h3>
+                    <p>Hof 10</p>
+                </div>
+            </div>
+
+
+            <!-- HOF 11 -->
+            <div class="farm-card">
+                <div class="image-placeholder">Bild für Hof 11</div>
+                <div class="farm-info">
+                    <h3>🐄 Kuhhof Donhauser</h3>
+                    <p>Hof 11</p>
+                </div>
+            </div>
+
+
+            <!-- HOF 12 -->
+            <div class="farm-card">
+                <div class="image-placeholder">Bild für Hof 12</div>
+                <div class="farm-info">
+                    <h3>🐄 Kuhhof Pirner</h3>
+                    <p>Hof 12</p>
+                </div>
+            </div>
+
+
+            <!-- HOF 13 -->
+            <div class="farm-card">
+                <div class="image-placeholder">Bild für Hof 13</div>
+                <div class="farm-info">
+                    <h3>🌱 Biokuhhof Hartmann</h3>
+                    <p>Hof 13</p>
+                </div>
+            </div>
+
+
+            <!-- HOF 14 -->
+            <div class="farm-card">
+                <div class="image-placeholder">Bild für Hof 14</div>
+                <div class="farm-info">
+                    <h3>🐾 Tierhof Baumer</h3>
+                    <p>Hof 14</p>
+                </div>
+            </div>
+
+
+            <!-- HOF 15 -->
+            <div class="farm-card">
+                <div class="image-placeholder">Bild für Hof 15</div>
+                <div class="farm-info">
+                    <h3>🌾 Ackerbau Knarr</h3>
+                    <p>Hof 15</p>
+                </div>
+            </div>
+
+
+            <!-- HOF 16 -->
+            <div class="farm-card">
+                <div class="image-placeholder">Bild für Hof 16</div>
+                <div class="farm-info">
+                    <h3>🚜 Lohnunternehmen Huber</h3>
+                    <p>Hof 16</p>
+                </div>
+            </div>
+
+
+            <!-- HOF 17 -->
+            <div class="farm-card">
+                <div class="image-placeholder">Bild für Hof 17</div>
+                <div class="farm-info">
+                    <h3>🚜 Lohnunternehmen Reindl</h3>
+                    <p>Hof 17</p>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- FAHRZEUG ANMELDUNG -->
+    <section id="fahrzeuge" class="vehicle-section">
+
+        <h2>🚜 Fahrzeug anmelden</h2>
+
+        <p>
+            Möchtest du ein Fahrzeug auf Agrar World anmelden?
+            Dann klicke auf den Button und fülle das Formular aus.
+        </p>
+
+        <!-- HIER DEINEN GOOGLE-FORMULAR-LINK EINFÜGEN -->
+        <a
+            href="DEIN-GOOGLE-FORMULAR-LINK-HIER"
+            target="_blank"
+            class="button"
+        >
+            ➕ Fahrzeug anmelden
+        </a>
+
+    </section>
+
+
+    <!-- MODWÜNSCHE -->
+    <section id="mods" class="mods">
+
+        <div class="section-title">
+            <h2>🛠️ Modwünsche</h2>
+
+            <p>
+                Hast du einen Wunsch für das Modpack von Agrar World?
+            </p>
+        </div>
+
+
+        <div class="mods-box">
+
+            <h3>🚜 Modvorschläge einreichen</h3>
+
+            <br>
+
+            <p>
+                Kleine und mittelgroße Traktoren sowie realistische
+                Maschinenvorschläge sind besonders willkommen.
+            </p>
+
+            <br>
+
+            <!-- HIER KANNST DU SPÄTER EINEN DISCORD- ODER FORMULAR-LINK EINFÜGEN -->
+            <a href="#" class="button">
+                🛠️ Zu den Modwünschen
+            </a>
+
+        </div>
+
+    </section>
+
+
+    <!-- FOOTER -->
+    <footer>
+
+        <p>
+            🚜 Agrar World | 🌾 Gemeinsam Landwirtschaft erleben
+        </p>
+
+        <br>
+
+        <p>
+            © 2026 Agrar World
+        </p>
+
+    </footer>
+
+</body>
+</html>
